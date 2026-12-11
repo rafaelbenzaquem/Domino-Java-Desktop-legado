@@ -2,7 +2,8 @@
 id: BUG-001
 tipo: bug
 titulo: "mvnw sem permissão de execução após a extração do Domino"
-status: corrigido
+status: integrado
+integracao: integrado (PR #6, merge fb37ee1 na main)
 severidade: S3
 prioridade: P2
 depende_de: []
@@ -10,7 +11,7 @@ relacionados: []
 evidencia: "verificado por execução"
 branch: fix/mvnw-permissao-execucao-e-build
 versao: "1.0-SNAPSHOT"
-atualizado_em: 2026-10-10
+atualizado_em: 2026-12-11
 ---
 
 # BUG-001 — mvnw sem permissão de execução após a extração do Domino
