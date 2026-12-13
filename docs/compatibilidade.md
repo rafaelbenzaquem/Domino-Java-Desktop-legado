@@ -12,6 +12,17 @@ Registro da dependência deste cliente em relação ao [Domino](../../mss-domino
 | Decisão | [Domino:ADR-0031](../../mss-domino-server/docs/adr/0031-cliente-desktop-em-repositorio-legado.md) |
 | Conferência | Detalhes e resultado na [verificação do M0](marcos/M00-extracao-do-domino.md) (seção "Verificações") |
 
+## Última versão compatível do Domino
+
+O cliente está congelado (ver [AGENTS.md](../AGENTS.md)): não acompanha mudanças de API do Domino. Para buildar, instale no Maven local o Domino desta versão.
+
+| Campo | Valor |
+|---|---|
+| Versão | tag `v1.1.2` do `mss-domino-server` (`eb88fff`, 27/10/2026); artefatos `br.com.mss.domino:*:1.0-SNAPSHOT` |
+| Instalação | no checkout do Domino em `v1.1.2`: `./mvnw -B -ntp -DskipTests -Djacoco.skip=true install` |
+| Primeira incompatível | `24af949` (28/10/2026, Domino:ADR-0034, mesa trancada com suspense, a partir da `v1.1.3`): eventos `GameEvent.RevealRequested` e `GameEvent.HandRevealed` sem tratamento no `switch` de `app.ClientGameView`. Depois, o Domino:SPIKE-01 (branch `feature/cdd-spike-protomapper`, não integrada) remove o `ProtoMapper` usado pelo `GrpcClientTransport` |
+| Verificação | 13/12/2026, cliente `main` @ `3260b5e` contra o Domino `v1.1.2` instalado: `./mvnw -B -ntp -o clean verify -Dspotless.check.skip=true` com `BUILD SUCCESS`, 237 testes, 0 falhas, 1 ignorado (`GrpcStagingTlsTest`). JDK 27 local (`release 21`); spotless não executado (não roda no JDK 27; código sem alteração). Contra o Domino `feature/cdd-spike-protomapper` @ `928cd53` o build falhou na compilação de `ClientGameView` (verificado por execução em 13/12/2026); a causa (os dois eventos) está na `main` do Domino desde `24af949` (constatado no código) |
+
 ## Artefatos consumidos
 
 | Artefato | Declarado no `pom.xml` | Uso no cliente |
